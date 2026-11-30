@@ -186,10 +186,6 @@ namespace Riok.Mapperly.IntegrationTests
             return Versions.NET11_0;
 #elif NET10_0_OR_GREATER
             return Versions.NET10_0;
-#elif NET9_0_OR_GREATER
-            return Versions.NET9_0;
-#elif NET8_0_OR_GREATER
-            return Versions.NET8_0;
 #elif NET48_OR_GREATER
             return Versions.NETFRAMEWORK4_8;
 #else

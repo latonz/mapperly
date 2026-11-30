@@ -167,12 +167,10 @@ public class InlineExpressionRewriter(SemanticModel semanticModel, Func<IMethodS
 
         node = methodSymbol switch
         {
-#if ROSLYN5_0_OR_GREATER
             { AssociatedExtensionImplementation: not null } => VisitExtensionMethodInvocation(
                 node,
                 methodSymbol.AssociatedExtensionImplementation
             ),
-#endif
             { IsExtensionMethod: true } => VisitExtensionMethodInvocation(node, methodSymbol),
             { IsStatic: true } => VisitStaticMethodInvocation(node, methodSymbol),
             _ => (InvocationExpressionSyntax)base.VisitInvocationExpression(node)!,

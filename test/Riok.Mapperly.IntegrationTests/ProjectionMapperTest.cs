@@ -17,7 +17,7 @@ namespace Riok.Mapperly.IntegrationTests
     public class ProjectionMapperTest : BaseMapperTest
     {
         [Fact]
-        [VersionedSnapshot(Versions.NET8_0 | Versions.NETFRAMEWORK4_8)]
+        [VersionedSnapshot(Versions.NET10_0 | Versions.NETFRAMEWORK4_8)]
         public Task SnapshotGeneratedSource()
         {
             var path = GetGeneratedMapperFilePath(nameof(ProjectionMapper));
@@ -25,7 +25,7 @@ namespace Riok.Mapperly.IntegrationTests
         }
 
         [Fact]
-        [VersionedSnapshot(Versions.NET8_0 | Versions.NETFRAMEWORK4_8)]
+        [VersionedSnapshot(Versions.NET10_0 | Versions.NETFRAMEWORK4_8)]
         public Task ExpressionShouldMapObject()
         {
             var expression = ProjectionMapper.ProjectToDtoExpression();
@@ -37,7 +37,7 @@ namespace Riok.Mapperly.IntegrationTests
 
 #if NET7_0_OR_GREATER
         [Fact]
-        [VersionedSnapshot(Versions.NET8_0 | Versions.NET9_0 | Versions.NET11_0)]
+        [VersionedSnapshot(Versions.NET10_0 | Versions.NET11_0)]
         public Task ProjectionShouldTranslateToQuery()
         {
             return RunWithDatabase(ctx =>
@@ -48,7 +48,7 @@ namespace Riok.Mapperly.IntegrationTests
         }
 
         [Fact]
-        [VersionedSnapshot(Versions.NET8_0 | Versions.NET9_0 | Versions.NET11_0)]
+        [VersionedSnapshot(Versions.NET10_0 | Versions.NET11_0)]
         public Task ExpressionShouldTranslateToQuery()
         {
             return RunWithDatabase(ctx =>
