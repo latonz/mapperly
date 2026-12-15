@@ -12,9 +12,9 @@ using static Riok.Mapperly.Emit.Syntax.SyntaxFactoryHelper;
 
 namespace Riok.Mapperly.Descriptors.MappingBuilders;
 
-public static class StringToEnumMappingBuilder
+public class StringToEnumMappingBuilder : IMappingBuilder
 {
-    public static INewInstanceMapping? TryBuildMapping(MappingBuilderContext ctx)
+    public INewInstanceMapping? TryBuildMapping(MappingBuilderContext ctx)
     {
         if (!ctx.IsConversionEnabled(MappingConversionType.StringToEnum))
             return null;

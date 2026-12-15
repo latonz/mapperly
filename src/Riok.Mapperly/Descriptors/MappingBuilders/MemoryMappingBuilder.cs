@@ -7,12 +7,12 @@ using Riok.Mapperly.Helpers;
 
 namespace Riok.Mapperly.Descriptors.MappingBuilders;
 
-public static class MemoryMappingBuilder
+public class MemoryMappingBuilder : IMappingBuilder, IExistingTargetMappingBuilder
 {
     private const string SpanMemberName = nameof(Memory<int>.Span);
     private const string ToArrayMethodName = nameof(Enumerable.ToArray);
 
-    public static INewInstanceMapping? TryBuildMapping(MappingBuilderContext ctx)
+    public INewInstanceMapping? TryBuildMapping(MappingBuilderContext ctx)
     {
         if (!ctx.IsConversionEnabled(MappingConversionType.Memory))
             return null;
@@ -72,7 +72,7 @@ public static class MemoryMappingBuilder
         };
     }
 
-    public static IExistingTargetMapping? TryBuildExistingTargetMapping(MappingBuilderContext ctx)
+    public IExistingTargetMapping? TryBuildExistingTargetMapping(MappingBuilderContext ctx)
     {
         if (!ctx.IsConversionEnabled(MappingConversionType.Memory))
             return null;

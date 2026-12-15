@@ -7,9 +7,9 @@ using Riok.Mapperly.Helpers;
 
 namespace Riok.Mapperly.Descriptors.MappingBuilders;
 
-public static class DerivedTypeMappingBuilder
+public class DerivedTypeMappingBuilder : IMappingBuilder, IExistingTargetMappingBuilder
 {
-    public static INewInstanceMapping? TryBuildMapping(MappingBuilderContext ctx)
+    public INewInstanceMapping? TryBuildMapping(MappingBuilderContext ctx)
     {
         var derivedTypeMappings = TryBuildContainedMappings(ctx);
         if (derivedTypeMappings == null)
@@ -20,7 +20,7 @@ public static class DerivedTypeMappingBuilder
             : new DerivedTypeSwitchMapping(ctx.Source, ctx.Target, derivedTypeMappings);
     }
 
-    public static IExistingTargetMapping? TryBuildExistingTargetMapping(MappingBuilderContext ctx)
+    public IExistingTargetMapping? TryBuildExistingTargetMapping(MappingBuilderContext ctx)
     {
         var derivedTypeMappings = TryBuildExistingTargetContainedMappings(ctx);
         return derivedTypeMappings == null ? null : new DerivedExistingTargetTypeSwitchMapping(ctx.Source, ctx.Target, derivedTypeMappings);

@@ -9,9 +9,9 @@ using static Riok.Mapperly.Emit.Syntax.SyntaxFactoryHelper;
 
 namespace Riok.Mapperly.Descriptors.MappingBuilders;
 
-public static class EnumToStringMappingBuilder
+public class EnumToStringMappingBuilder : IMappingBuilder
 {
-    public static INewInstanceMapping? TryBuildMapping(MappingBuilderContext ctx)
+    public INewInstanceMapping? TryBuildMapping(MappingBuilderContext ctx)
     {
         if (!ctx.IsConversionEnabled(MappingConversionType.EnumToString))
             return null;

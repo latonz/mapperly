@@ -4,9 +4,9 @@ using Riok.Mapperly.Helpers;
 
 namespace Riok.Mapperly.Descriptors.MappingBuilders;
 
-public static class QueryableMappingBuilder
+public class QueryableMappingBuilder : IMappingBuilder
 {
-    public static INewInstanceMapping? TryBuildMapping(MappingBuilderContext ctx)
+    public INewInstanceMapping? TryBuildMapping(MappingBuilderContext ctx)
     {
         if (!ctx.IsConversionEnabled(MappingConversionType.Queryable))
             return null;

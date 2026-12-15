@@ -7,12 +7,12 @@ using Riok.Mapperly.Diagnostics;
 
 namespace Riok.Mapperly.Descriptors.MappingBuilders;
 
-public static class SpanMappingBuilder
+public class SpanMappingBuilder : IMappingBuilder, IExistingTargetMappingBuilder
 {
     private const string ToArrayMethodName = nameof(Enumerable.ToArray);
     private const string LinqToArrayMethodName = "global::System.Linq.Enumerable.ToArray";
 
-    public static INewInstanceMapping? TryBuildMapping(MappingBuilderContext ctx)
+    public INewInstanceMapping? TryBuildMapping(MappingBuilderContext ctx)
     {
         if (!ctx.IsConversionEnabled(MappingConversionType.Span))
             return null;
@@ -57,7 +57,7 @@ public static class SpanMappingBuilder
         };
     }
 
-    public static IExistingTargetMapping? TryBuildExistingTargetMapping(MappingBuilderContext ctx)
+    public IExistingTargetMapping? TryBuildExistingTargetMapping(MappingBuilderContext ctx)
     {
         if (!ctx.IsConversionEnabled(MappingConversionType.Span) || !ctx.IsConversionEnabled(MappingConversionType.Enumerable))
             return null;

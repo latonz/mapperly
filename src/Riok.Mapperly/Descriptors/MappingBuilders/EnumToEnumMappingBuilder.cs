@@ -13,9 +13,9 @@ using static Riok.Mapperly.Emit.Syntax.SyntaxFactoryHelper;
 
 namespace Riok.Mapperly.Descriptors.MappingBuilders;
 
-public static class EnumToEnumMappingBuilder
+public class EnumToEnumMappingBuilder : IMappingBuilder
 {
-    public static INewInstanceMapping? TryBuildMapping(MappingBuilderContext ctx)
+    public INewInstanceMapping? TryBuildMapping(MappingBuilderContext ctx)
     {
         var sourceIsEnum = ctx.Source.TryGetEnumUnderlyingType(out var sourceEnumType);
         var targetIsEnum = ctx.Target.TryGetEnumUnderlyingType(out var targetEnumType);

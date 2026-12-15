@@ -5,9 +5,12 @@ using Riok.Mapperly.Helpers;
 
 namespace Riok.Mapperly.Descriptors.MappingBuilders;
 
-public static class NullableMappingBuilder
+public class NullableMappingBuilder : IMappingBuilder, IExistingTargetMappingBuilder
 {
-    public static INewInstanceMapping? TryBuildMapping(MappingBuilderContext ctx)
+    private static readonly ImplicitCastMappingBuilder _implicitCastBuilder = new();
+    private static readonly ExplicitCastMappingBuilder _explicitCastBuilder = new();
+
+    public INewInstanceMapping? TryBuildMapping(MappingBuilderContext ctx)
     {
         if (!TryBuildNonNullableMappingKey(ctx, out var mappingKey, out var reportNullMismatch))
             return null;
@@ -24,7 +27,7 @@ public static class NullableMappingBuilder
             delegateMapping is CastMapping
             && ctx.Source.IsNullable()
             && ctx.SymbolAccessor.HasNullAcceptingUserDefinedConversion(ctx.Source, ctx.Target)
-            && (ImplicitCastMappingBuilder.TryBuildMapping(ctx) ?? ExplicitCastMappingBuilder.TryBuildMapping(ctx)) is { } castMapping
+            && (_implicitCastBuilder.TryBuildMapping(ctx) ?? _explicitCastBuilder.TryBuildMapping(ctx)) is { } castMapping
         )
         {
             return castMapping;
@@ -43,7 +46,7 @@ public static class NullableMappingBuilder
         return BuildNullDelegateMapping(ctx, delegateMapping);
     }
 
-    public static IExistingTargetMapping? TryBuildExistingTargetMapping(MappingBuilderContext ctx)
+    public IExistingTargetMapping? TryBuildExistingTargetMapping(MappingBuilderContext ctx)
     {
         if (!TryBuildNonNullableMappingKey(ctx, out var mappingKey, out var reportNullMismatch))
             return null;

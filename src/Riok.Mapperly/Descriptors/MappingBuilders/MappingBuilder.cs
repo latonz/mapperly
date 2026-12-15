@@ -8,32 +8,30 @@ public class MappingBuilder(MappingCollection mappings, MapperDeclaration mapper
 {
     private readonly HashSet<string> _resolvedMappingNames = [];
 
-    private delegate INewInstanceMapping? BuildMapping(MappingBuilderContext context);
-
-    private static readonly IReadOnlyCollection<BuildMapping> _builders =
+    private static readonly IReadOnlyCollection<IMappingBuilder> _builders =
     [
-        UseNamedMappingBuilder.TryBuildMapping,
-        CtorMappingBuilder.TryBuildNullableMapping,
-        NullableMappingBuilder.TryBuildMapping,
-        DerivedTypeMappingBuilder.TryBuildMapping,
-        ToObjectMappingBuilder.TryBuildMapping,
-        DirectAssignmentMappingBuilder.TryBuildMapping,
-        QueryableMappingBuilder.TryBuildMapping,
-        DictionaryMappingBuilder.TryBuildMapping,
-        SpanMappingBuilder.TryBuildMapping,
-        MemoryMappingBuilder.TryBuildMapping,
-        EnumerableMappingBuilder.TryBuildMapping,
-        ImplicitCastMappingBuilder.TryBuildMapping,
-        ParseMappingBuilder.TryBuildMapping,
-        CtorMappingBuilder.TryBuildMapping,
-        StringToEnumMappingBuilder.TryBuildMapping,
-        EnumToStringMappingBuilder.TryBuildMapping,
-        EnumToEnumMappingBuilder.TryBuildMapping,
-        ExplicitCastMappingBuilder.TryBuildMapping,
-        ToStringMappingBuilder.TryBuildMapping,
-        ConvertInstanceMethodMappingBuilder.TryBuildMapping,
-        ConvertStaticMethodMappingBuilder.TryBuildMapping,
-        NewInstanceObjectMemberMappingBuilder.TryBuildMapping,
+        new UseNamedMappingBuilder(),
+        new CtorMappingBuilder(nullableSourceToNonNullableTargetOnly: true),
+        new NullableMappingBuilder(),
+        new DerivedTypeMappingBuilder(),
+        new ToObjectMappingBuilder(),
+        new DirectAssignmentMappingBuilder(),
+        new QueryableMappingBuilder(),
+        new DictionaryMappingBuilder(),
+        new SpanMappingBuilder(),
+        new MemoryMappingBuilder(),
+        new EnumerableMappingBuilder(),
+        new ImplicitCastMappingBuilder(),
+        new ParseMappingBuilder(),
+        new CtorMappingBuilder(),
+        new StringToEnumMappingBuilder(),
+        new EnumToStringMappingBuilder(),
+        new EnumToEnumMappingBuilder(),
+        new ExplicitCastMappingBuilder(),
+        new ToStringMappingBuilder(),
+        new ConvertInstanceMethodMappingBuilder(),
+        new ConvertStaticMethodMappingBuilder(),
+        new NewInstanceObjectMemberMappingBuilder(),
     ];
 
     /// <inheritdoc cref="MappingCollection.NewInstanceMappings"/>
@@ -70,7 +68,7 @@ public class MappingBuilder(MappingCollection mappings, MapperDeclaration mapper
     {
         foreach (var mappingBuilder in _builders)
         {
-            if (mappingBuilder(ctx) is not { } mapping)
+            if (mappingBuilder.TryBuildMapping(ctx) is not { } mapping)
                 continue;
 
             if (resultIsReusable)

@@ -8,7 +8,7 @@ using Riok.Mapperly.Helpers;
 
 namespace Riok.Mapperly.Descriptors.MappingBuilders;
 
-public static class DictionaryMappingBuilder
+public class DictionaryMappingBuilder : IMappingBuilder, IExistingTargetMappingBuilder
 {
     private const string SetterIndexerPropertyName = "set_Item";
 
@@ -16,7 +16,7 @@ public static class DictionaryMappingBuilder
     private const string ToImmutableSortedDictionaryMethodName =
         "global::System.Collections.Immutable.ImmutableSortedDictionary.ToImmutableSortedDictionary";
 
-    public static INewInstanceMapping? TryBuildMapping(MappingBuilderContext ctx)
+    public INewInstanceMapping? TryBuildMapping(MappingBuilderContext ctx)
     {
         if (!ctx.IsConversionEnabled(MappingConversionType.Dictionary))
             return null;
@@ -124,7 +124,7 @@ public static class DictionaryMappingBuilder
         );
     }
 
-    public static IExistingTargetMapping? TryBuildExistingTargetMapping(MappingBuilderContext ctx)
+    public IExistingTargetMapping? TryBuildExistingTargetMapping(MappingBuilderContext ctx)
     {
         if (!ctx.IsConversionEnabled(MappingConversionType.Dictionary))
             return null;

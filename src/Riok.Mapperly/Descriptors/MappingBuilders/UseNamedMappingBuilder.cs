@@ -7,9 +7,9 @@ using Riok.Mapperly.Helpers;
 
 namespace Riok.Mapperly.Descriptors.MappingBuilders;
 
-public static class UseNamedMappingBuilder
+public class UseNamedMappingBuilder : IMappingBuilder, IExistingTargetMappingBuilder
 {
-    public static INewInstanceMapping? TryBuildMapping(MappingBuilderContext ctx)
+    public INewInstanceMapping? TryBuildMapping(MappingBuilderContext ctx)
     {
         if (ctx.MappingKey.Configuration.UseNamedMapping == null)
             return null;
@@ -63,7 +63,7 @@ public static class UseNamedMappingBuilder
         return differentTargetType ? TryMapTarget(ctx, mapping) : mapping;
     }
 
-    public static IExistingTargetMapping? TryBuildExistingTargetMapping(MappingBuilderContext ctx)
+    public IExistingTargetMapping? TryBuildExistingTargetMapping(MappingBuilderContext ctx)
     {
         if (ctx.MappingKey.Configuration.UseNamedMapping == null)
             return null;

@@ -7,18 +7,16 @@ public class ExistingTargetMappingBuilder(MappingCollection mappings, MapperDecl
 {
     private readonly HashSet<string> _resolvedMappingNames = [];
 
-    private delegate IExistingTargetMapping? BuildExistingTargetMapping(MappingBuilderContext context);
-
-    private static readonly IReadOnlyCollection<BuildExistingTargetMapping> _builders =
+    private static readonly IReadOnlyCollection<IExistingTargetMappingBuilder> _builders =
     [
-        UseNamedMappingBuilder.TryBuildExistingTargetMapping,
-        NullableMappingBuilder.TryBuildExistingTargetMapping,
-        DerivedTypeMappingBuilder.TryBuildExistingTargetMapping,
-        DictionaryMappingBuilder.TryBuildExistingTargetMapping,
-        SpanMappingBuilder.TryBuildExistingTargetMapping,
-        MemoryMappingBuilder.TryBuildExistingTargetMapping,
-        EnumerableMappingBuilder.TryBuildExistingTargetMapping,
-        NewInstanceObjectMemberMappingBuilder.TryBuildExistingTargetMapping,
+        new UseNamedMappingBuilder(),
+        new NullableMappingBuilder(),
+        new DerivedTypeMappingBuilder(),
+        new DictionaryMappingBuilder(),
+        new SpanMappingBuilder(),
+        new MemoryMappingBuilder(),
+        new EnumerableMappingBuilder(),
+        new NewInstanceObjectMemberMappingBuilder(),
     ];
 
     public IExistingTargetMapping? Find(TypeMappingKey mappingKey)
@@ -48,7 +46,7 @@ public class ExistingTargetMappingBuilder(MappingCollection mappings, MapperDecl
     {
         foreach (var mappingBuilder in _builders)
         {
-            if (mappingBuilder(ctx) is not { } mapping)
+            if (mappingBuilder.TryBuildExistingTargetMapping(ctx) is not { } mapping)
                 continue;
 
             if (resultIsReusable)

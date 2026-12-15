@@ -5,50 +5,20 @@ using Riok.Mapperly.Helpers;
 
 namespace Riok.Mapperly.Descriptors.MappingBuilders;
 
-public static class CtorMappingBuilder
+public class CtorMappingBuilder(bool nullableSourceToNonNullableTargetOnly = false) : IMappingBuilder
 {
-    public static CtorMapping? TryBuildNullableMapping(MappingBuilderContext ctx)
+    public INewInstanceMapping? TryBuildMapping(MappingBuilderContext ctx)
     {
         if (!ctx.IsConversionEnabled(MappingConversionType.Constructor))
             return null;
 
-        if (!ctx.Source.TryGetNonNullable(out _))
-            return null;
-
-        if (ctx.Target.TryGetNonNullable(out _))
-            return null;
-
-        // If e member mappings are configured (e.g. [MapProperty]),
-        // do not use it as it bypasses property-by-property mapping
-        if (ctx.Configuration.Members.ExplicitMappings.Count > 0)
+        if (nullableSourceToNonNullableTargetOnly && (!ctx.Source.IsNullable() || ctx.Target.IsNullable()))
             return null;
 
         if (ctx.Target is not INamedTypeSymbol namedTarget)
             return null;
 
-        // resolve ctors which have the source as single argument
-        var ctor = FindSingleArgCtor(namedTarget, ctx.Source, ctx.SymbolAccessor);
-        if (ctor == null)
-            return null;
-
-        // if another constructor is explicitly marked with [MapperConstructor],
-        // do not use the copy constructor and let the member mapping builder handle it
-        if (HasMapperConstructorOnDifferentCtor(namedTarget, ctor, ctx.SymbolAccessor))
-            return null;
-
-        return new CtorMapping(ctx.Source, ctx.Target, ctx.InstanceConstructors.BuildForConstructor(ctor));
-    }
-
-    public static CtorMapping? TryBuildMapping(MappingBuilderContext ctx)
-    {
-        if (!ctx.IsConversionEnabled(MappingConversionType.Constructor))
-            return null;
-
-        if (ctx.Target is not INamedTypeSymbol namedTarget)
-            return null;
-
-        // If e member mappings are configured (e.g. [MapProperty]),
-        // do not use it as it bypasses property-by-property mapping
+        // A constructor conversion would bypass explicitly configured member mappings.
         if (ctx.Configuration.Members.ExplicitMappings.Count > 0)
             return null;
 

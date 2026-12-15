@@ -5,9 +5,9 @@ using Riok.Mapperly.Helpers;
 
 namespace Riok.Mapperly.Descriptors.MappingBuilders;
 
-public static class ConvertStaticMethodMappingBuilder
+public class ConvertStaticMethodMappingBuilder : IMappingBuilder
 {
-    public static StaticMethodMapping? TryBuildMapping(MappingBuilderContext ctx)
+    public INewInstanceMapping? TryBuildMapping(MappingBuilderContext ctx)
     {
         if (!IsConversionEnabled(ctx))
             return null;

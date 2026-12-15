@@ -9,7 +9,7 @@ using Riok.Mapperly.Helpers;
 
 namespace Riok.Mapperly.Descriptors.MappingBuilders;
 
-public static class EnumerableMappingBuilder
+public class EnumerableMappingBuilder : IMappingBuilder, IExistingTargetMappingBuilder
 {
     private const string SelectMethodName = "global::System.Linq.Enumerable.Select";
     private const string ToArrayMethodName = "global::System.Linq.Enumerable.ToArray";
@@ -23,7 +23,7 @@ public static class EnumerableMappingBuilder
     private const string CreateRangeStackMethodName = "global::System.Collections.Immutable.ImmutableStack.CreateRange";
     private const string ToImmutableSortedSetMethodName = "global::System.Collections.Immutable.ImmutableSortedSet.ToImmutableSortedSet";
 
-    public static INewInstanceMapping? TryBuildMapping(MappingBuilderContext ctx)
+    public INewInstanceMapping? TryBuildMapping(MappingBuilderContext ctx)
     {
         if (!ctx.IsConversionEnabled(MappingConversionType.Enumerable))
             return null;
@@ -63,7 +63,7 @@ public static class EnumerableMappingBuilder
         return ctx.IsExpression ? null : BuildCustomTypeMapping(ctx, elementMapping);
     }
 
-    public static IExistingTargetMapping? TryBuildExistingTargetMapping(MappingBuilderContext ctx)
+    public IExistingTargetMapping? TryBuildExistingTargetMapping(MappingBuilderContext ctx)
     {
         if (!ctx.IsConversionEnabled(MappingConversionType.Enumerable))
             return null;

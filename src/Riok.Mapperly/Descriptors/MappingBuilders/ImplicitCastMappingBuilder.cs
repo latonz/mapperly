@@ -5,9 +5,9 @@ using Riok.Mapperly.Helpers;
 
 namespace Riok.Mapperly.Descriptors.MappingBuilders;
 
-public static class ImplicitCastMappingBuilder
+public class ImplicitCastMappingBuilder : IMappingBuilder
 {
-    public static CastMapping? TryBuildMapping(MappingBuilderContext ctx)
+    public INewInstanceMapping? TryBuildMapping(MappingBuilderContext ctx)
     {
         if (!ctx.IsConversionEnabled(MappingConversionType.ImplicitCast))
             return null;

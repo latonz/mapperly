@@ -5,11 +5,11 @@ using Riok.Mapperly.Helpers;
 
 namespace Riok.Mapperly.Descriptors.MappingBuilders;
 
-public static class ParseMappingBuilder
+public class ParseMappingBuilder : IMappingBuilder
 {
     private const string ParseMethodName = "Parse";
 
-    public static ParseMethodMapping? TryBuildMapping(MappingBuilderContext ctx)
+    public INewInstanceMapping? TryBuildMapping(MappingBuilderContext ctx)
     {
         if (!ctx.IsConversionEnabled(MappingConversionType.ParseMethod))
             return null;
